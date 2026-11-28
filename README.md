@@ -4,7 +4,7 @@
 <p>
 This program classifies eight composite chirp waveforms.  Each waveform has ten chirp signals of the following types: 'linear', 'quadratic', 'logarithmic', and 'hyperbolic'.
 The different chirp types are randomly chosen and are used as the input to a Short-Time Fourier Transform (STFT) implemented with the FFT algorithm.  The sample rate of the 
-waveforms is 64 smaples/sec producing the Nyquist frequency of 32 Hz.  There are 32 time-slices of the waveforms using a hop interval of 2 samples.  The 64 samples of 
+waveforms is 64 samples/sec producing the Nyquist frequency of 32 Hz.  There are 32 time-slices of the waveforms using a hop interval of 2 samples (1/32 sec).  The 64 samples of 
 each 64-sample block are windowed with the Hamming function.  The 32 frequency bins and 32 time slices represent the input image fed to the neural network.  The image is 
 normalized by the maximum value of the image which produces a floating point number in [0,1].  The target or label is the specific wavform as an 
 integer in (0, 7), since there are eight waveforms.  This is termed one-hot vector since only one of the eight outputs is one and the rest are zeros; for example,
@@ -12,7 +12,7 @@ a waveform 3 target would be [0,0,1,0,0,0,0,0].  The user can specify 1, 2, or 3
 target integer.  The user can specifiy the number of epochs.  The batch size is fixed at one.  The user can also specify the learning rate and momentum hyperparameters.
 After the network is trained, the Cross Entropy Loss per epoch is displayed.  The testing phase follows the training.  A different set of samples is presented to
 the neural network.  The number of sample inputs for each class and the number of correct decisions is recorded.  The test results for each class and the totals 
-are shown in a table.  The activation function used for each fully-connected layer is Rectified Linear Unit (ReLU).  The Cross Entropy Loss function is used to determine
+are shown in a table.  The activation function used for each feature map layer is Rectified Linear Unit (ReLU).  The Cross Entropy Loss function is used to determine
 the output error and backpropagation is used to distribute the error to previous-layer weights and biases using partial derivatives and the chain rule of 
 Differential Calculus.  PyTorch handles all this transparently to the user with Tensors and Autograd.  The Cross Entropy Loss function uses Softmax to estimate
 the probabilites of each output class and then takes the negative log of these values.  The maximum of these outputs is the predicted class.  Again this is 

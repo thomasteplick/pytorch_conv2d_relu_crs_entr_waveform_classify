@@ -18,7 +18,7 @@ Differential Calculus.  PyTorch handles all this transparently to the user with 
 the probabilites of each output class and then takes the negative log of these values.  The maximum of these outputs is the predicted class.  Again this is 
 done under the covers; the library handles all the details.  The user can set the signal-to-noise ratio (SNR) to one of four values.  The SNR is calculated as
 </p>
-<img width="227" height="67" alt="image" src="https://github.com/user-attachments/assets/f102f775-d8f0-4611-a1d6-465fb5a2e191" />
+<img width="603" height="65" alt="image" src="https://github.com/user-attachments/assets/d253fbc4-bfab-4fb9-96ad-f243c9d58039" />
 <p>
 The architecture consists of the 32x32 input image, 1-3 2D convolutional layers using 3x3 and 5x5 kernels, ReLU, Max Pooling layers using 2x2 subsample, flattening the last layer of Feature Maps
 to a linear array, a fully-connected Linear layer, and the 8x1 one-hot-vector output.  The three different size convolutional layers are illustrated in the diagrams below.
@@ -27,6 +27,8 @@ to a linear array, a fully-connected Linear layer, and the 8x1 one-hot-vector ou
 This program uses PyTorch (without a GPU or CUDA), Python 3.13, SciPy, Matplotlib, and NumPy.
 </p>
 <img width="896" height="254" alt="PytorchConv2DReluCrossEntropy" src="https://github.com/user-attachments/assets/13ba4ff4-5020-421b-89a7-439fcc02265a" />
+<img width="756" height="254" alt="PytorchConv1DReluCrossEntropy2layer" src="https://github.com/user-attachments/assets/506f0b13-0402-43bd-9d00-2b223f31745b" />
+<img width="580" height="254" alt="PytorchConv1DReluCrossEntropy1layer" src="https://github.com/user-attachments/assets/36d612f4-aead-47c8-a41b-5ae5f69c6063" />
 <pre>
 C:\Users\Thoma\eclipse-workspace\PyTorchWaveformClassifyReLUCrsEntr\Classify>conv2DReLUcrsEntr.py -h
 usage: conv2DReLUcrsEntr [-h] {100,200,500,1000,2000,5000,10000} {1,2,10,16,32,64} {0.001,0.002,0.01,0.02} {0.5,0.6,0.7,0.8,0.9} {1,2,3} {5,10,15,20}

@@ -420,7 +420,7 @@ def runConv2DReluCrossEntropy():
     
     parser = argparse.ArgumentParser(prog='conv2DReLUcrsEntr', description="Convolution Neural Network (ReLU, Cross Entropy Loss) for waveform classification using PyTorch")
     parser.add_argument('epochs', type=int, choices=[100, 200, 500, 1000, 2000, 5000, 10000], help="the number of epochs for training and testing")
-    parser.add_argument('batch_size', type=int, choices=[1, 2, 10, 16, 32, 64], help="the batch size for training and testing")
+    parser.add_argument('batch_size', type=int, choices=[1], help="the batch size for training and testing")
     parser.add_argument('learning_rate', type=float, choices=[.001, .002, .01, .02], help="learning rate hyperparameter for training")
     parser.add_argument('momentum', type=float, choices=[.5, .6, .7, .8, .9], help="momentum hyperparameter for training")
     parser.add_argument('convolution2Dlayers', type=int, choices=[1,2,3], help="number of convolution 2D layers")

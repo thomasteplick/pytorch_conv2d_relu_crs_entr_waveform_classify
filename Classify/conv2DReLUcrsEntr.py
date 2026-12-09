@@ -239,7 +239,7 @@ class NeuralNetwork(nn.Module):
         sep = 8
         horzBorder = '|' + '-'*sep + '|' + '-'*sep + '|' + '-'*sep + '|' + '-'*sep + '|'
         print(horzBorder)
-        print("|{0:8s}|{1:8s}|{2:8s}|{3:8s}|".format("Class", "Count", "Correct", "%Correct"))
+        print("|{0:8s}|{1:8s}|{2:8s}|{3:8s}|".format("Waveform", "Count", "Correct", "%Correct"))
         print(horzBorder)
         for i, val in enumerate(self.count):
             print("|{0:<8d}|{1:<8d}|{2:<8d}|{3:<8d}|".format(i+1, val, self.correct[i], self.correct[i]*100//val))

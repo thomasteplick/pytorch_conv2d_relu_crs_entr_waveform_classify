@@ -82,7 +82,7 @@ Begin testing the model: 2026-11-26 16:08:12.012369
 Done testing.  2026-11-26 16:08:12.075367
 Elapsed time: 0:00:00.062998 Test Results:
 |--------|--------|--------|--------|
-|Class   |Count   |Correct |%Correct|
+|Waveform|Count   |Correct |%Correct|
 |--------|--------|--------|--------|
 |1       |15      |15      |100     |
 |--------|--------|--------|--------|
@@ -137,7 +137,7 @@ Begin testing the model: 2026-11-26 21:35:40.323884
 Done testing.  2026-11-26 21:35:40.377455
 Elapsed time: 0:00:00.053571 Test Results:
 |--------|--------|--------|--------|
-|Class   |Count   |Correct |%Correct|
+|Waveform|Count   |Correct |%Correct|
 |--------|--------|--------|--------|
 |1       |10      |10      |100     |
 |--------|--------|--------|--------|

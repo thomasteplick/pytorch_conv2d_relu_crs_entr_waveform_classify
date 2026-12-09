@@ -9,7 +9,7 @@ each 64-sample block are windowed with the Hamming function.  The 32 frequency b
 normalized by the maximum value of the image which produces a floating point number in [0,1].  The target or label is the specific wavform as an 
 integer in (0, 7), since there are eight waveforms.  This is termed one-hot vector since only one of the eight outputs is one and the rest are zeros; for example,
 a waveform 3 target would be [0,0,1,0,0,0,0,0].  The user can specify 1, 2, or 3 convolutional layers.  So the input samples consist of a 32x32 image of the STFT and the 
-target integer.  The user can specifiy the number of epochs.  The batch size is fixed at one.  The user can also specify the learning rate and momentum hyperparameters.
+target integer.  The user can specifiy the number of epochs.  The batch size choices are [1, 2, 10, 16, 32, 64].  The user can also specify the learning rate and momentum hyperparameters.
 After the network is trained, the Cross Entropy Loss per epoch is displayed.  The testing phase follows the training.  A different set of samples is presented to
 the neural network.  The number of sample inputs for each class and the number of correct decisions is recorded.  The test results for each class and the totals 
 are shown in a table.  The activation function used for each feature map layer is Rectified Linear Unit (ReLU).  The Cross Entropy Loss function is used to determine

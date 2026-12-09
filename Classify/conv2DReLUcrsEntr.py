@@ -56,7 +56,7 @@ class NeuralNetwork(nn.Module):
                     #DebugPrint("3, Size([4,28,28])"),
                     nn.MaxPool2d(kernel_size=2, stride=2),
                     #DebugPrint("4, Size([4,14,14])"),
-                    nn.Flatten(start_dim=0),
+                    nn.Flatten(start_dim=1),
                     #DebugPrint("5, Size([784])"),
                     # [((32-5)+1)/2]^2 * 4 = 784
                     nn.Linear(784, nwaveforms))
@@ -76,7 +76,7 @@ class NeuralNetwork(nn.Module):
                     #DebugPrint("6, Size([8,12,12])"),
                     nn.MaxPool2d(kernel_size=2, stride=2),
                     #DebugPrint("7, Size([8,6,6])"),
-                    nn.Flatten(start_dim=0),
+                    nn.Flatten(start_dim=1),
                     #DebugPrint("8, Size([288])"),
                     # [((14-3)+1)/2]^2 * 8 = 288
                     nn.Linear(288, nwaveforms))
@@ -101,12 +101,12 @@ class NeuralNetwork(nn.Module):
                     nn.ReLU(),
                     #DebugPrint("9, Size([16,4,4])"),
                     nn.MaxPool2d(kernel_size=2, stride=2),
-                    # [((6-3)+1)/2]^2 * 16 = 64
+                    #[((6-3)+1)/2]^2 * 16 = 64
                     #DebugPrint("10, Size([16,2,2])"),
-                    nn.Flatten(start_dim=0),
+                    nn.Flatten(start_dim=1),
                     #DebugPrint("11, Size([64])"),
                     nn.Linear(64, nwaveforms))
-                    #DebugPrint("12, Size([4])"))
+                    #DebugPrint("12, Size([8])"))
             case _:
                 print(f"{conv2dlayers} is not supported: choose (1,2,3)")
         self.loss = torch.zeros(epochs, dtype=torch.float32)
@@ -194,29 +194,23 @@ class NeuralNetwork(nn.Module):
             # Perform the STFT on this waveform + AWGN and assign it to input_data
             SFT = signal.ShortTimeFFT(win, hop=hopTime, fs=sr, mfft=block, scale_to='magnitude')
             aStft = abs(SFT.stft(sumwvfrm + gauss))
-            input_data[samp] = torch.from_numpy(aStft[0:imgdim,31:31+imgdim])
+            input_data[samp, 0] = torch.from_numpy(aStft[0:imgdim,31:31+imgdim])
                 
                 
     def train_(self, dataloader, loss_fn, optimizer, device, epoch):
         self.train()
-        # one-hot vector target 
-        target = torch.zeros(nwaveforms, dtype=torch.float32)
         losssum = 0.0
         count = 0
         for (X, y) in dataloader:
             X, y = X.to(device), y.to(device)
-            # target waveform has probability 1, all others have  probability 0
-            target[y.item()] = 1.0
             # Compute prediction error
-            pred = self.forward(X)
-            #loss = loss_fn(pred, y.squeeze(0))
-            loss = loss_fn(pred, target)
+            pred=self.forward(X)
+            #print(f"pred.squeeze(0)={pred.squeeze(0)}, y.squeeze()={y.squeeze()}")
+            loss = loss_fn(pred.squeeze(0), y.squeeze())
             # Backpropagation
             loss.backward()
             optimizer.step()
             optimizer.zero_grad()
-            # clear the waveform having probabilitiy 1
-            target[y.item()] = 0
             losssum += loss.item()
             count += 1
         # save the loss for learning curve display
@@ -230,9 +224,10 @@ class NeuralNetwork(nn.Module):
                 pred = self.forward(X)
                 # loop over y tensor and determine if pred[i].argmax() is equal,
                 # count the number of samples for each class
-                for _,target in enumerate(y):
+                for i, target in enumerate(y):
                     self.count[target.item()] += 1
-                    if pred.argmax() == target:
+                    #print(f"pred[i]={pred[i]}, target={target}")
+                    if pred[i].argmax() == target:
                         self.correct[target.item()] += 1
                         
     def displayTestResults(self):
@@ -420,7 +415,8 @@ def runConv2DReluCrossEntropy():
     
     parser = argparse.ArgumentParser(prog='conv2DReLUcrsEntr', description="Convolution Neural Network (ReLU, Cross Entropy Loss) for waveform classification using PyTorch")
     parser.add_argument('epochs', type=int, choices=[100, 200, 500, 1000, 2000, 5000, 10000], help="the number of epochs for training and testing")
-    parser.add_argument('batch_size', type=int, choices=[1], help="the batch size for training and testing")
+    #parser.add_argument('batch_size', type=int, choices=[1, 2, 10, 16, 32, 64], help="the batch size for training and testing")
+    parser.add_argument('batch_size', type=int, choices=[1, 2, 10, 16, 32, 64], help="the batch size for training and testing")
     parser.add_argument('learning_rate', type=float, choices=[.001, .002, .01, .02], help="learning rate hyperparameter for training")
     parser.add_argument('momentum', type=float, choices=[.5, .6, .7, .8, .9], help="momentum hyperparameter for training")
     parser.add_argument('convolution2Dlayers', type=int, choices=[1,2,3], help="number of convolution 2D layers")
@@ -518,7 +514,7 @@ def runConv2DReluCrossEntropy():
                 ichirpParam += 1
                         
     # Input data and the target tensors comprise the samples used to train the ANN
-    input_data = torch.empty(nsamples, imgdim, imgdim, dtype=torch.float32)
+    input_data = torch.empty(nsamples, 1, imgdim, imgdim, dtype=torch.float32)
     target = torch.empty(nsamples, 1, dtype=torch.uint8)
     
     # create the ANN
